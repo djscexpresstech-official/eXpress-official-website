@@ -10,6 +10,17 @@ const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', '
 
 const magazineArchive = [
   {
+    id: "nov-2026",
+    title: "eXpresso November 2026",
+    month: "Nov 2026",
+    folderName: "nov",
+    description: "Fresh insights and stories from our November 2026 collection.",
+    tag: "Latest Edition",
+    available: true,
+    pagesCount: 6,
+    pagePrefix: "eXpresso November_page"
+  },
+  {
     id: "oct-2026",
     title: "eXpresso October 2026",
     month: "Oct 2026",

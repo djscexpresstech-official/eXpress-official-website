@@ -79,12 +79,10 @@ export default function EventRow({ event, index, reversed }) {
 
   return (
     <div
-      className={`relative grid items-center gap-[150px] max-[860px]:grid-cols-1 max-[860px]:gap-[26px] max-[860px]:mb-[80px] last:mb-0 ${reversed
-        ? "grid-cols-[minmax(0,1fr)_minmax(0,460px)]"
-        : "grid-cols-[minmax(0,460px)_minmax(0,1fr)]"
-        }`}
+      className="relative grid items-center grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[150px] max-[860px]:grid-cols-1 max-[860px]:gap-[26px] max-[860px]:mb-[80px] last:mb-0"
       ref={rootRef}
       id={event.id}
+      data-event-row
     >
       {/* kept in the DOM to match the original markup; hidden to match the
           original site's (unused) timeline-dot styling */}

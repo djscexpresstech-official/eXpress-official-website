@@ -8,10 +8,27 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Timeline({ events }) {
   const sectionRef = useRef(null);
   const lineRef = useRef(null);
+  const trackRef = useRef(null);
   const listRef = useRef(null);
   const progressFillRef = useRef(null);
 
   useLayoutEffect(() => {
+    const list = listRef.current;
+    const track = trackRef.current;
+    const rows = list.querySelectorAll("[data-event-row]");
+    const firstRow = rows[0];
+    const lastRow = rows[rows.length - 1];
+
+    const updateTrackBounds = () => {
+      if (!firstRow || !lastRow) return;
+      const top = firstRow.offsetTop + firstRow.offsetHeight / 2;
+      const bottom = lastRow.offsetTop + lastRow.offsetHeight / 2;
+      track.style.top = `${top}px`;
+      track.style.bottom = `${list.offsetHeight - bottom}px`;
+    };
+
+    updateTrackBounds();
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         lineRef.current,
@@ -23,7 +40,7 @@ export default function Timeline({ events }) {
           scrollTrigger: {
             trigger: listRef.current,
             start: "top 25%",
-            end: "bottom 80%",
+            end: "bottom bottom",
             scrub: 0.4,
           },
         }
@@ -45,7 +62,30 @@ export default function Timeline({ events }) {
         }
       );
     }, sectionRef);
-    return () => ctx.revert();
+
+    const handleResize = () => {
+      updateTrackBounds();
+      ScrollTrigger.refresh();
+    };
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(list);
+    if (firstRow) resizeObserver.observe(firstRow);
+    if (lastRow) resizeObserver.observe(lastRow);
+    window.addEventListener("resize", handleResize);
+
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (cancelled) return;
+      handleResize();
+    });
+
+    return () => {
+      cancelled = true;
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", handleResize);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -79,7 +119,10 @@ export default function Timeline({ events }) {
       </div>
 
       <div className="relative" ref={listRef}>
-        <div className="hidden min-[861px]:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-border-soft z-0">
+        <div
+          className="hidden min-[861px]:block absolute left-1/2 w-0.5 -translate-x-1/2 bg-border-soft z-0"
+          ref={trackRef}
+        >
           <div
             className="absolute inset-0 bg-[linear-gradient(180deg,#6d28d9,#8b5cf6)] origin-top scale-y-0"
             ref={lineRef}
