@@ -4,6 +4,27 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const RESPONSIVE_WIDTHS = [480, 900];
+const IMAGE_SIZES = "(max-width: 860px) calc(100vw - 64px), 480px";
+
+const buildSrcSet = (base, ext) =>
+  RESPONSIVE_WIDTHS.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+
+const normalizeImage = (image) => {
+  if (typeof image === "string") {
+    return { src: image };
+  }
+  const { base, width = 900, height = 1600 } = image;
+  return {
+    src: `${base}-900.jpg`,
+    avifSrcSet: buildSrcSet(base, "avif"),
+    webpSrcSet: buildSrcSet(base, "webp"),
+    jpgSrcSet: buildSrcSet(base, "jpg"),
+    width,
+    height,
+  };
+};
+
 export default function EventRow({ event, index, reversed }) {
   const rootRef = useRef(null);
   const imgWrapRef = useRef(null);
@@ -103,18 +124,45 @@ export default function EventRow({ event, index, reversed }) {
               className="flex h-full w-full transition-transform duration-500"
               style={{ transform: `translateX(-${slide * 100}%)` }}
             >
-              {(event.images ?? (event.image ? [event.image] : [])).map((src, i) => (
-                <img
-                  key={src + i}
-                  src={src}
-                  alt={`${event.title} ${i + 1}`}
-                  loading="lazy"
-                  className="w-full flex-shrink-0 h-full object-cover block transition-transform duration-[600ms] ease-in-out group-hover:scale-[1.06]"
-                  ref={(el) => {
-                    if (i === 0) imgRef.current = el;
-                  }}
-                />
-              ))}
+              {(event.images ?? (event.image ? [event.image] : [])).map((image, i) => {
+                const img = normalizeImage(image);
+                return (
+                  <picture
+                    key={img.src + i}
+                    className="block w-full flex-shrink-0 h-full"
+                  >
+                    {img.avifSrcSet && (
+                      <source
+                        type="image/avif"
+                        srcSet={img.avifSrcSet}
+                        sizes={IMAGE_SIZES}
+                      />
+                    )}
+                    {img.webpSrcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={img.webpSrcSet}
+                        sizes={IMAGE_SIZES}
+                      />
+                    )}
+                    <img
+                      src={img.src}
+                      srcSet={img.jpgSrcSet}
+                      sizes={img.jpgSrcSet ? IMAGE_SIZES : undefined}
+                      alt={`${event.title} ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={img.width}
+                      height={img.height}
+                      draggable="false"
+                      className="w-full h-full object-cover block transition-transform duration-[600ms] ease-in-out group-hover:scale-[1.06]"
+                      ref={(el) => {
+                        if (i === 0) imgRef.current = el;
+                      }}
+                    />
+                  </picture>
+                );
+              })}
             </div>
 
             {(event.images ?? []).length > 1 && (

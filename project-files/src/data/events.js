@@ -6,7 +6,11 @@ const events = [
     tag: "Flagship · Quiz & Debate · Mahabharata",
     description:
       "Aryavarta 5.0 was a flagship event that took participants on an epic journey through the world of the Mahabharata. This year's edition transformed our campus into a battleground of ideas, as departments competed in intense quizzes and electrifying debates inspired by the great epic. From the wisdom of the Pandavas to the strategies of the Kauravas, participants explored the timeless lessons and moral dilemmas presented in this ancient Indian text.",
-    images: ["/images/a5-1.jpg", "/images/a5-2.jpg", "/images/a5-3.jpg"],
+    images: [
+      { base: "/images/events/a5-1", width: 900, height: 1558 },
+      { base: "/images/events/a5-2", width: 900, height: 1582 },
+      { base: "/images/events/a5-3", width: 900, height: 1562 },
+    ],
   },
   {
     id: "invictus-02",
@@ -15,7 +19,12 @@ const events = [
     tag: "Greek Mythology · Debate",
     description:
       "Invictus 02 was a Debate event on the theme of Greek Mythology. Participants engaged in thought-provoking discussions, exploring the complexities of ancient stories and their impact on modern society. The event encouraged critical thinking, effective communication, and a deeper understanding of mythology.",
-    images: ["/images/inv21.jpg", "/images/inv22.jpg", "/images/inv23.jpg"],
+    images: [
+      { base: "/images/events/inv2-1", width: 900, height: 1579 },
+      { base: "/images/events/inv2-2", width: 900, height: 1575 },
+      { base: "/images/events/inv2-3", width: 900, height: 1586 },
+      { base: "/images/events/inv2-4", width: 900, height: 1589 },
+    ],
   },
   {
     id: "invictus-01",
@@ -24,7 +33,14 @@ const events = [
     tag: "World War · Debate",
     description:
       "Invictus 01 was a Debate event on the theme of World Wars. Participants engaged in thought-provoking discussions, exploring the complexities of historical events and their impact on society. The event encouraged critical thinking, effective communication, and a deeper understanding of history.",
-    images: ["/images/inv1.jpg", "/images/inv2.jpg", "/images/inv3.jpg"],
+    images: [
+      { base: "/images/events/inv1-1", width: 900, height: 1579 },
+      { base: "/images/events/inv1-2", width: 900, height: 1593 },
+      { base: "/images/events/inv1-3", width: 900, height: 1582 },
+      { base: "/images/events/inv1-4", width: 900, height: 1596 },
+      { base: "/images/events/inv1-5", width: 900, height: 1565 },
+      { base: "/images/events/inv1-6", width: 900, height: 1555 },
+    ],
   },
   {
     id: "eXpl-2026",
